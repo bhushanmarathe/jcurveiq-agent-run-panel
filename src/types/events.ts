@@ -1,4 +1,3 @@
-// High-level union of all event types
 export type RunEvent =
   | RunStartedEvent
   | AgentThoughtEvent
@@ -21,7 +20,7 @@ export interface RunStartedEvent {
 
 export interface AgentThoughtEvent {
   type: "agent_thought";
-  task_id: string | null; // "coordinator", a task id, or null
+  task_id: string | null;
   thought: string;
   timestamp: number;
 }

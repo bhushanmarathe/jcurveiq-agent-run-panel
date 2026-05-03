@@ -27,10 +27,8 @@ export function AgentRunPanel({ run }: AgentRunPanelProps) {
   const isRunning = header.status === "running";
   const isFailed = header.status === "failed";
 
-  // Live elapsed only while running (relative timer)
   const liveElapsed = useElapsedTime(isRunning);
 
-  // If you added duration_ms in RunHeaderState via runReducer, prefer that when complete
   let elapsedLabel: string | null = null;
   if (header.status === "complete" && header.duration_ms != null) {
     const seconds = Math.floor(header.duration_ms / 1000);
@@ -43,9 +41,7 @@ export function AgentRunPanel({ run }: AgentRunPanelProps) {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[2fr,3fr] gap-6">
-      {/* Left: run header + final output + agent thoughts */}
       <div className="space-y-4">
-        {/* Run header */}
         <div className="border border-slate-700 rounded-lg p-4 bg-slate-900/70">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -83,7 +79,6 @@ export function AgentRunPanel({ run }: AgentRunPanelProps) {
           </div>
         </div>
 
-        {/* Final output / error / in-progress message */}
         <div className="border border-slate-700 rounded-lg p-4 bg-slate-900/70 min-h-[160px]">
           <p className="text-xs uppercase tracking-wide text-slate-400 mb-2">
             Final insight
@@ -121,7 +116,6 @@ export function AgentRunPanel({ run }: AgentRunPanelProps) {
         <AgentThoughtsStrip run={run} />
       </div>
 
-      {/* Right: task list with simple parallel group headers */}
       <div className="border border-slate-700 rounded-lg p-4 bg-slate-900/70">
         <p className="text-xs uppercase tracking-wide text-slate-400 mb-3">
           Tasks

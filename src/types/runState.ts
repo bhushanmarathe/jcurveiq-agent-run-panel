@@ -34,7 +34,7 @@ export interface RunHeaderState {
   status: RunStatus;
   started_at: number;
   completed_at?: number;
-  duration_ms?: number; // add this
+  duration_ms?: number;
 }
 
 export interface RunState {

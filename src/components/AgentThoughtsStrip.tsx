@@ -1,4 +1,3 @@
-// src/components/AgentThoughtsStrip.tsx
 import type { RunState } from "../types/runState";
 
 interface AgentThoughtsStripProps {

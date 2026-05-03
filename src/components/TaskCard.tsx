@@ -48,12 +48,12 @@ export function TaskCard({ task }: TaskCardProps) {
         borderLeftWidth: 3,
         borderLeftColor:
           task.status === "complete"
-            ? "#22c55e" // emerald-500
+            ? "#22c55e"
             : task.status === "failed"
-              ? "#fb7185" // rose-400/500
+              ? "#fb7185"
               : task.status === "cancelled"
-                ? "#38bdf8" // sky-400
-                : "#fbbf24", // amber-400 (running)
+                ? "#38bdf8"
+                : "#fbbf24",
       }}
     >
       <div className="flex items-start justify-between gap-3">
@@ -85,7 +85,6 @@ export function TaskCard({ task }: TaskCardProps) {
         </div>
       </div>
 
-      {/* Last output / log */}
       {latestOutput && (
         <div className="rounded-md bg-slate-800/90 px-2 py-1.5 mt-1">
           <p className="text-[11px] text-slate-200">{latestOutput.content}</p>
@@ -102,7 +101,6 @@ export function TaskCard({ task }: TaskCardProps) {
         </div>
       )}
 
-      {/* Simple tool call log (latest only for now) */}
       {task.tool_calls.length > 0 && (
         <div className="border-t border-slate-800 pt-1.5">
           <p className="text-[10px] text-slate-500 mb-0.5 uppercase tracking-wide">
@@ -120,7 +118,6 @@ export function TaskCard({ task }: TaskCardProps) {
         </div>
       )}
 
-      {/* Error, if any (including failed-then-running history) */}
       {task.last_error && (
         <p className="text-[11px] text-rose-300 mt-1">{task.last_error}</p>
       )}
