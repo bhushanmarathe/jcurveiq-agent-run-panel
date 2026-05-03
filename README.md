@@ -7,6 +7,8 @@ A React + Tailwind UI for watching a multi‑agent research run unfold in real t
 
 The panel is designed for financial analysts using JcurveIQ. Instead of a spinner, they see tasks being spawned, tools being called, retries and cancellations, and a clear final insight when the run completes. The data comes from local mock fixtures that replay a realistic event stream; there is no backend.
 
+Live demo: [jcurve-agent-run-panel](https://jcurveiq-agent-run-panel-eight.vercel.app/)
+
 ---
 
 ## Tech stack
@@ -213,6 +215,13 @@ _No tests were added for this take‑home._ In a production setting, the next st
 
 - Unit tests for `runReducer` to ensure all event types update state correctly.
 - Visual tests or Storybook stories for `TaskCard` and `AgentRunPanel`.
+
+---
+
+## AI and collaboration disclosure
+
+This project was implemented by me with the help of AI tooling (Perplexity / Claude-style assistant) for brainstorming, code review, and copy editing of docs.  
+All architectural decisions, final code, and UI behavior were reviewed and adjusted by me to match the assessment spec.
 
 ---
 
