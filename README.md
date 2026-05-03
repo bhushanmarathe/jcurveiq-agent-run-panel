@@ -53,6 +53,7 @@ src/
     AgentThoughtsStrip.tsx   # Shows latest agent_thought
   hooks/
     useRunSimulation.ts      # Plays fixtures over time and builds RunState
+    useElapsedTime.ts        # Simple hook for live elapsed time while a run is running
   mock/
     fixtures/
       run_success.ts         # Success fixture (full lifecycle)
@@ -75,7 +76,7 @@ Top-level files:
 
 ## How the mock run works
 
-The assessment provides an event schema and two required fixtures [file:2]:
+The assessment provides an event schema and two required fixtures:
 
 - `run_success` — covers the full lifecycle:
   - `run_started`
@@ -91,9 +92,9 @@ The assessment provides an event schema and two required fixtures [file:2]:
   - `run_complete` with summary + citations
 
 - `run_error` — ends with `run_error` partway through:
-  - some tasks complete,
-  - one in flight,
-  - at least one never started [file:2].
+  - some tasks complete
+  - one in flight
+  - at least one never started
 
 The fixtures are implemented as typed arrays of `RunEvent`:
 
@@ -126,12 +127,15 @@ The fixtures are implemented as typed arrays of `RunEvent`:
 type AgentRunPanelProps = { run: RunState };
 ```
 
-It consists of three main areas:
+It consists of several areas:
 
 1. **Run header**
    - Original query text.
    - Top‑level run status (`RUNNING`, `COMPLETE`, `FAILED`) with colored pill.
-   - Start time and, when available, finish time.
+   - **Elapsed time:**
+     - While running: a small “Elapsed: Xm YYs” label driven by `useElapsedTime`, using a simple relative timer.
+     - After `run_complete`: elapsed is frozen using `duration_ms` from the event so it reflects the actual run duration rather than real‑world clock drift.
+   - Finished time when `completed_at` is available.
    - Idle state when no run has started yet.
 
 2. **Final insight**
@@ -148,7 +152,7 @@ It consists of three main areas:
 4. **Task list**
    - One `TaskCard` per task.
    - Simple grouping by `parallel_group`:
-     - When a new group starts, a small “Running in parallel: \<group\>” label is rendered.
+     - When a new group starts, a small “Running in parallel: <group>” label is rendered.
    - Each `TaskCard` shows:
      - Task label and agent name.
      - Status badge:
@@ -168,7 +172,7 @@ This structure is designed so an analyst can quickly answer:
 - “What did I ask?”
 - “Is the run healthy, failed, or still going?”
 - “What did we conclude and from which sources?”
-- “What work did the system do along the way?” [file:2]
+- “What work did the system do along the way?”
 
 ---
 
@@ -186,7 +190,7 @@ There is no runtime config or environment variable required; switching is done v
 
 ## Known gaps and possible extensions
 
-Given the suggested 5–9 hour time budget, a few things are intentionally left out or simplified [file:2]:
+Given the suggested 5–9 hour time budget, a few things are intentionally left out or simplified:
 
 - No timeline axis or Gantt‑style visualization; tasks are shown in a vertical list with lightweight parallel grouping.
 - Partial outputs are not shown as a full per‑task history; only the latest output is visible, though all are tracked in state.
@@ -228,4 +232,5 @@ With more time, I’d explore a compact timeline view or swimlanes to show overl
 Today, task lifecycle state is reconstructed from multiple event types (`task_spawned`, `task_update`, `partial_output`, `tool_call`/`tool_result`). For richer UIs, I’d add:
 
 - A periodic `task_snapshot` event containing the full current state for each task (status, latest output, tool calls).
-  This would simplify frontend state management, make reconciliation easier after reconnects, and allow late‑joining viewers to pick up a run mid‑stream without replaying the entire log.
+
+This would simplify frontend state management, make reconciliation easier after reconnects, and allow late‑joining viewers to pick up a run mid‑stream without replaying the entire log.
